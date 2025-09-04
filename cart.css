@@ -1,0 +1,124 @@
+/* ------------- everything from style.css already applies ------------ */
+/* full-height layout but allow growth */
+
+
+/* cart grid wrapper */
+.cart-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+/* ───── LEFT COLUMN : item list ───── */
+.cart-left {
+  flex: 3 1 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* each product row (3-column grid) */
+.cart-item {
+  display: grid;
+  grid-template-columns: 120px 1fr min-content;
+  gap: 20px;
+  background: #fff;
+  padding: 15px;
+  border: 1px solid #d5d5d5;
+  border-radius: 8px;
+}
+
+.cart-item img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3em;
+}
+
+.item-price {
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+/* badges & misc text */
+.best-seller {
+  background: #c73500;
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  margin-right: 4px;
+}
+.subcat   { font-size: 12px; color: #565656; }
+.in-stock { color: green;  font-size: 14px; }
+
+.variants p { font-size: 13px; }
+.returns  a { color: #007185; font-size: 13px; }
+
+.qty-select { margin-left: 4px; }
+.remove-btn {
+  background: none;
+  border: none;
+  color: #007185;
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+}
+
+/* ───── RIGHT COLUMN : summary ───── */
+.cart-summary {
+  flex: 1 1 280px;
+  background: #fff;
+  border: 1px solid #d5d5d5;
+  border-radius: 8px;
+  padding: 20px;
+  height: max-content;
+}
+
+.cart-summary h2 { margin-bottom: 15px; font-size: 20px; }
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0;
+  font-size: 15px;
+}
+.total { font-size: 17px; }
+
+.checkout-btn {
+  width: 100%;
+  margin-top: 15px;
+  background: #ffd814;
+  border: none;
+  border-radius: 50px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+/* make cart area grow so page can scroll */
+.cart-container {
+  flex: 1 0 auto;      /* ⬅ allows vertical growth inside the flex body */
+}
+
+
+/* continue-shopping link */
+.continue-shopping { padding: 0 20px 40px; font-size: 14px; }
+.continue-shopping a { color: #007185; }
+
+/* highlight cart icon */
+.nav-cart.active img,
+.nav-cart.active h4 { filter: brightness(1.3); }

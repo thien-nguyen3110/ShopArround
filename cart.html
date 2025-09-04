@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart</title>
+
+  <!-- global styles you already have -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- cart-only tweaks -->
+  <link rel="stylesheet" href="cart.css" />
+  <!-- Font-Awesome, badge helper, then cart logic -->
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<script src="https://www.gstatic.com/firebasejs/10.11.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.11.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.11.1/firebase-storage-compat.js"></script>
+<script type="module" src="firebaseInit.js"></script>
+
+<script type="module" src="badge.js"></script>
+
+
+</head>
+<body>
+  <!-- ───────────────── NAVBAR (unchanged) ───────────────── -->
+  <nav>
+    <a href="index.html">
+      <img src="./assets/amazon_logo.png" width="100" alt="Amazon Logo" />
+    </a>
+
+    <div class="nav-country">
+      <img src="./assets/location_icon.png" height="20" alt="" />
+      <div>
+        <p>Deliver to</p>
+        <h1>United Kingdom</h1>
+      </div>
+    </div>
+
+    <div class="nav-search">
+      <div class="nav-search-gategory">
+        <p>All</p>
+        <img src="./assets/dropdown_icon.png" height="12" alt="" />
+      </div>
+      <input type="text" class="nav-search-input" placeholder="Search Amazon" />
+      <img src="./assets/search_icon.png" class="nav-search-icon" alt="" />
+    </div>
+
+    <div class="nav-langage">
+      <img src="./assets/us_flag.png" width="25" alt="" />
+      <p>EN</p>
+      <img src="./assets/dropdown_icon.png" width="8" alt="" />
+    </div>
+
+    <div class="nav-text">
+      <p>Hello, Sign in</p>
+      <h1>
+        Account &amp; Lists
+        <img src="./assets/dropdown_icon.png" width="8" alt="" />
+      </h1>
+    </div>
+
+    <div class="nav-text">
+      <p>Return</p>
+      <h1>&amp; Orders</h1>
+    </div>
+
+    <!-- highlight Cart because we are on it -->
+    <a href="cart.html" class="nav-cart fa-cart-card">
+      <i class="fa fa-shopping-cart"></i>
+      <span id="cart-count" class="fa-cart-badge"></span>
+      <h4>Cart</h4>
+    </a>
+
+  </nav>
+
+  <!-- ───────────────── PAGE CONTENT ───────────────── -->
+  <p class="breadcrum">Shopping Cart</p>
+
+  <div class="cart-container">
+    <!-- LEFT: line items -->
+    <div class="cart-left" id="cart-items"><!-- JS injects rows here --></div>
+
+    <!-- RIGHT: order summary -->
+    <div class="cart-summary">
+      <h2>Order Summary</h2>
+
+      <div class="summary-row">
+        <p>Items (<span id="summary-count">0</span>):</p>
+        <p>$<span id="summary-subtotal">0.00</span></p>
+      </div>
+      <div class="summary-row">
+        <p>Estimated shipping:</p>
+        <p>$<span id="summary-shipping">0.00</span></p>
+      </div>
+
+      <hr />
+
+      <div class="summary-row total">
+        <p><strong>Order total:</strong></p>
+        <p><strong>$<span id="summary-total">0.00</span></strong></p>
+      </div>
+
+      <button class="btn checkout-btn">Proceed to checkout</button>
+    </div>
+  </div>
+
+  <div class="continue-shopping">
+    <a href="index.html">&larr; Continue shopping</a>
+  </div>
+
+  <!-- ───────────────── FOOTER ───────────────── -->
+  <footer>
+    <img src="./assets/amazon_logo.png" width="100" alt="" />
+    <p>&copy; 1996-2025, Amazon.com, Inc. or its affiliates</p>
+  </footer>
+
+  <!-- cart logic -->
+  <script src="cart.js"></script>
+</body>
+</html>
